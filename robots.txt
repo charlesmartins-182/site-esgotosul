@@ -1,0 +1,5 @@
+# Todos os robôs podem rastrear o site inteiro
+User-agent: *
+Disallow:
+
+Sitemap: https://esgotosul.com.br/sitemap.xml

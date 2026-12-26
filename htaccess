@@ -1,0 +1,161 @@
+AddDefaultCharset UTF-8
+RewriteEngine On
+
+# ------------------------------------------------------------
+# 1. Canonicalização: www -> não-www e HTTP -> HTTPS
+# ------------------------------------------------------------
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^www\.esgotosul\.com\.br$ [NC]
+RewriteRule ^ https://esgotosul.com.br%{REQUEST_URI} [R=301,L]
+
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} ^esgotosul\.com\.br$ [NC]
+RewriteRule ^ https://esgotosul.com.br%{REQUEST_URI} [R=301,L]
+
+# ------------------------------------------------------------
+# 2. Redirecionamentos 301 (WordPress antigo -> página ativa)
+#    ATENÇÃO: confirme que os destinos respondem 200 e são indexáveis
+#    (desentupimento-de-pia-em-porto-alegre, limpeza-de-caixa-de-gordura-em-porto-alegre,
+#    desentupidora-em-<cidade>) antes de publicar.
+# ------------------------------------------------------------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^index\.php$ / [R=301,L]
+
+RewriteRule ^desentupimento-de-ralo/?$ /desentupimento-de-ralo-em-porto-alegre [R=301,L]
+RewriteRule ^(desentupimento-de-pia|desentupidora/pia)/?$ /desentupimento-de-pia-em-porto-alegre [R=301,L]
+RewriteRule ^(desentupimento-de-vaso|desentupidora-de-vaso|preco-para-desentupir-vaso|desentupidora/vaso-sanitario)/?$ /desentupimento-de-vaso-em-porto-alegre [R=301,L]
+RewriteRule ^(desentupimento-de-esgoto|desentupimento-de-esgoto-porto-alegre|desobstrucao-de-esgoto-predial-em-porto-alegre|servico-de-esgotamento)/?$ /desentupimento-de-esgoto-em-porto-alegre [R=301,L]
+RewriteRule ^(limpeza-de-fossa|limpeza-de-fossas-septicas|manutencao-de-fossa|limpa-fossa|caminhao-de-succao-fossa|caminhao-limpa-fossa-porto-alegre|atendimento-rapido-fossa)/?$ /limpeza-de-fossa-em-porto-alegre [R=301,L]
+RewriteRule ^hidrojateamento/?$ /hidrojateamento-em-porto-alegre [R=301,L]
+RewriteRule ^(limpeza-profissional-caixa-de-gordura|limpeza-caixa-de-gordura-porto-alegre|preco-fixo-limpeza-gorduras)/?$ /limpeza-de-caixa-de-gordura-em-porto-alegre [R=301,L]
+RewriteRule ^(desentupimento-de-pia-em-esteio|limpeza-de-fossa-septica-em-esteio)/?$ /desentupidora-em-esteio [R=301,L]
+RewriteRule ^desentupimento-em-canoas-servico-agil-e-eficaz-3/?$ /desentupidora-em-canoas [R=301,L]
+RewriteRule ^desentupidora-sao-leopoldo/?$ /desentupidora-em-sao-leopoldo [R=301,L]
+
+# Zona norte / zona sul -> página de esgoto de Porto Alegre (equivalente temático)
+RewriteRule ^(desentupidora-zona-norte|desentupidora-zona-sul-em-porto-alegre)/?$ /desentupimento-de-esgoto-em-porto-alegre [R=301,L]
+
+# Serviços genéricos -> página de serviços
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html !-f
+RewriteRule ^(desentupimento-residencial-porto-alegre|emergencia-encanador-24h|assistencia-encanador-local|instalacao-hidraulica-porto-alegre)/?$ /servicos [R=301,L]
+
+# Detecção de vazamento -> site da Caça Vazamento (mesma empresa).
+# Se preferir descartar, troque o destino por "-" e use [G,L].
+RewriteRule ^(empresa-caca-vazamento|detectores-de-vazamento|detectacao-com-tecnologia|deteccao-de-vazamentos-porto-alegre)/?$ https://cacavazamentoportoalegre.com.br/ [R=301,L]
+
+# ------------------------------------------------------------
+# 3. WordPress antigo / sem equivalente -> 410 Gone
+#    (nada mais redireciona para a home: evita soft 404)
+# ------------------------------------------------------------
+# Query strings do WordPress, só na raiz (?p=123, ?page_id=45, ?cat=, ?s=)
+RewriteCond %{REQUEST_URI} ^/(index\.php)?$
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|tag|author|s|attachment_id)= [NC]
+RewriteRule ^ - [G,L]
+
+# Estrutura padrão do WordPress
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(wp-[^/]*|xmlrpc\.php|categoria|category|tag|tags|author|autor|feed|comments|comment-page-[0-9]+|page/[0-9]+|sitemap_index\.xml|(post|page|category|post_tag|author)-sitemap[0-9]*\.xml)(/|$) - [G,L]
+
+# Páginas antigas sem equivalente atual.
+# Dedetização/desratização/descupinização: se voltar a ofertar, crie a página e remova da lista.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html !-f
+RewriteRule ^(desratizacao-em-porto-alegre|empresa-de-dedetizacao-poa|descupinizacao|descupinizacao-em-porto-alegre|controle-de-insetos-3|orcamento-gratuito-limpeza|desentupidora-no-humaita|desentupidora-em-viamao|equipes-qualificadas-porto-alegre)(/|$) - [G,L]
+
+# Antigas /desentupidora/... sem equivalente (as de pia e vaso já foram tratadas acima)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html !-f
+RewriteRule ^desentupidora/.+ - [G,L]
+
+# ------------------------------------------------------------
+# 4. URLs limpas
+# ------------------------------------------------------------
+RewriteCond %{REQUEST_URI} !^/$
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} .+/$
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+(.+)\.html[\s?] [NC]
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# ------------------------------------------------------------
+# 5. Páginas de erro (mantêm o status 404/410)
+# ------------------------------------------------------------
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
+
+# ------------------------------------------------------------
+# 6. Compressão
+# ------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/ld+json application/manifest+json application/xml application/rss+xml image/svg+xml image/x-icon font/ttf font/otf
+</IfModule>
+
+# ------------------------------------------------------------
+# 7. Cache
+#    Imagens/CSS/JS sem hash no nome: prazos curtos para não servir versão velha.
+#    Para cache longo, versionar os arquivos (ex.: style.v2.css).
+# ------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 day"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/jpg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/gif "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|avif|jpe?g|png|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+  <FilesMatch "^sitemap.*\.xml$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "^(robots|llms)\.txt$">
+    Header set Content-Type "text/plain; charset=UTF-8"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Defina o pacote “ea-php84” como a linguagem padrão de programação “PHP”.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php84___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
