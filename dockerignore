@@ -2,7 +2,6 @@
 .env
 .dockerignore
 Dockerfile
-nginx.conf
 *.txt
 !robots.txt
 !llms.txt
