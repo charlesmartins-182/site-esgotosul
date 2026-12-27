@@ -1,7 +1,0 @@
-.git
-.github
-.ftpquota
-.htaccess
-htaccess
-*.zip
-.DS_Store
