@@ -1,14 +1,17 @@
 
 FROM nginx:alpine
 
-# Configuração personalizada do Nginx
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Copia os arquivos do site
 COPY . /usr/share/nginx/html/
 
-# Remove arquivos de configuração que não devem
-# ficar disponíveis na pasta pública do site
+# Confere se os arquivos essenciais foram copiados
+RUN test -f /usr/share/nginx/html/index.html \
+    && test -f /usr/share/nginx/html/contato.html \
+    && test -f /usr/share/nginx/html/servicos.html \
+    && nginx -t
+
+# Remove arquivos de configuração da pasta pública
 RUN rm -f \
     /usr/share/nginx/html/nginx.conf \
     /usr/share/nginx/html/Dockerfile \
