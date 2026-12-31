@@ -892,19 +892,5 @@ body.v6 main#conteudo-principal .v6-cta h2,body.v6 main#conteudo-principal #faq-
 .v9-caso-local h3{font-size:1.05rem;font-weight:900;color:var(--v6-navy,#071B47);margin:0 0 .45rem}
 .v9-caso-local p{font-size:.92rem;line-height:1.6;color:#334155;margin:0}
 .v10-caso-meta{margin-top:.75rem!important;padding-top:.65rem;border-top:1px dashed #e2c3cb;font-size:.78rem!important;font-weight:700;color:#64748b!important}
-.v10-depo{padding:3.5rem 0;background:#f2f5fa;border-top:1px solid #e6ebf2}
-.v10-depo-head{text-align:center;margin-bottom:2rem}
-.v10-depo-eyebrow{font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--v6-red,#C9153D);margin:0 0 .4rem!important}
-.v10-depo-head h2{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:900;line-height:1.15;color:var(--v6-navy,#071B47);margin:0}
-.v10-depo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem;max-width:1180px;margin:0 auto}
-.v10-depo-card{flex:1 1 300px;max-width:376px;margin:0;background:#fff;border:1px solid #e1e8f1;border-radius:18px;padding:1.4rem 1.4rem 1.2rem;box-shadow:0 10px 26px rgba(7,27,71,.09);display:flex;flex-direction:column;gap:.8rem}
-.v10-depo-rotulo{align-self:flex-start;font-size:.7rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--v6-red,#C9153D);background:#fdecef;border-radius:999px;padding:.3rem .7rem}
-.v10-depo-card blockquote{margin:0;flex:1;border:0;padding:0}
-.v10-depo-card blockquote p{font-size:.97rem;line-height:1.65;color:#273750;margin:0}
-.v10-depo-card figcaption{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#64748b}
-.v10-depo-cta{text-align:center;margin-top:2rem}
-.v10-depo-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.6rem;border-radius:999px;background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888);color:#fff!important;font-size:.92rem;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(220,39,67,.28)}
-.v10-depo-btn:hover{filter:brightness(1.06);color:#fff}
-@media(max-width:700px){.v10-depo{padding:2.5rem 0}.v10-depo-card{max-width:none;flex-basis:100%}}
 .v9-vizinhos-pilar{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 
