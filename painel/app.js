@@ -24,7 +24,7 @@ async function api(path, opts = {}) {
   });
   let data = null;
   try { data = await res.json(); } catch { data = null; }
-  if (res.status === 401 && path !== '/painel/api/auth') {
+  if (res.status === 401 && path !== '/api/painel/auth') {
     showLogin();
     throw new Error((data && data.erro) || 'Sessão expirada.');
   }
@@ -330,7 +330,7 @@ $('#ed-salvar').addEventListener('click', async () => {
     index: $('#f-index').checked,
     keyword: $('#f-keyword').value.trim(),
   };
-  const endpoint = `/painel/api/pagina?arquivo=${encodeURIComponent(state.editor.arquivo)}`;
+  const endpoint = `/api/painel/pagina?arquivo=${encodeURIComponent(state.editor.arquivo)}`;
 
   try {
     const prev = await api(endpoint, { method: 'PUT', body: JSON.stringify({ ...payload, confirmar: false }) });
@@ -368,7 +368,7 @@ async function loadLinks() {
   $('#links-loading').hidden = false;
   $('#links-erro').hidden = true;
   try {
-    const res = await api('/painel/api/links');
+    const res = await api('/api/painel/links');
     state.links = res;
     renderLinksTabs();
     renderLinksTable();
@@ -478,7 +478,7 @@ $('#links-salvar').addEventListener('click', async () => {
   if (!state.links) return;
   const payload = { sha: state.links.sha, grupos: state.links.grupos };
   try {
-    const prev = await api('/painel/api/links', { method: 'PUT', body: JSON.stringify({ ...payload, confirmar: false }) });
+    const prev = await api('/api/painel/links', { method: 'PUT', body: JSON.stringify({ ...payload, confirmar: false }) });
     if (prev.semAlteracoes) {
       toast('Nenhuma alteração detectada.');
       return;
@@ -489,7 +489,7 @@ $('#links-salvar').addEventListener('click', async () => {
       <p>Depois: <strong>${prev.depois.total}</strong> links (${prev.depois.inativos} inativos)</p>
     `;
     openConfirmModal('Confirmar publicação de links', bodyHtml, async () => {
-      const res = await api('/painel/api/links', { method: 'PUT', body: JSON.stringify({ ...payload, confirmar: true }) });
+      const res = await api('/api/painel/links', { method: 'PUT', body: JSON.stringify({ ...payload, confirmar: true }) });
       toast(`Links publicados! Commit ${String(res.commit.sha).slice(0, 7)}`);
       await loadLinks();
     });
