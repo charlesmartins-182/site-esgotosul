@@ -203,7 +203,7 @@ body.v6{margin:0;background:var(--v6-bg);color:var(--v6-ink);font-family:-apple-
 @media(prefers-reduced-motion:reduce){.float-whats{animation:none}.v6 *{transition:none!important}html{scroll-behavior:auto}}
 
 /* ======================================================================
-   v6.1 — Direção visual baseada no template Esgoto Sul enviado pelo cliente
+   v6.1 — Direção visual baseada no template Esgotosul enviado pelo cliente
    Mantém o HTML semântico e os componentes do workflow; muda composição,
    espaçamento, paleta e hierarquia visual.
    ====================================================================== */
@@ -907,9 +907,4 @@ body.v6 main#conteudo-principal .v6-cta h2,body.v6 main#conteudo-principal #faq-
 .v10-depo-btn:hover{filter:brightness(1.06);color:#fff}
 @media(max-width:700px){.v10-depo{padding:2.5rem 0}.v10-depo-card{max-width:none;flex-basis:100%}}
 .v9-vizinhos-pilar{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
-
-/* v8: variantes visuais (data-lv no main) */
-main[data-lv="2"] :is(.v9-hiperlocal-card,.v9-rel-card,.v10-depo-card){border-radius:8px;box-shadow:none;border-color:#cfd8e6}
-main[data-lv="3"] :is(.v9-hiperlocal-card,.v9-rel-card,.v10-depo-card){border-radius:24px;border-top:3px solid #C9153D;box-shadow:0 12px 30px rgba(7,27,71,.10)}
-main[data-lv="4"] :is(.v9-hiperlocal-card,.v9-rel-card,.v10-depo-card){border-radius:4px;border-left:4px solid #071B47;box-shadow:0 2px 8px rgba(7,27,71,.06)}
 
