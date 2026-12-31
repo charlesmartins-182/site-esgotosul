@@ -1,4 +1,4 @@
-import { config, isConfigured } from '../../painel/lib/config.js';
+import { config as appConfig, isConfigured } from '../../painel/lib/config.js';
 import {
   createToken, getCookie, verifyToken, passwordMatches,
   serializeCookie, isSecureRequest, loginAllowed, registerAttempt, clearAttempts,
@@ -17,9 +17,9 @@ export default async function handler(req) {
     if (!isConfigured()) {
       return json({ autenticado: false, configurado: false });
     }
-    const token = getCookie(req, config.sessionCookie);
-    const payload = await verifyToken(token, config.sessionSecret);
-    if (!payload || payload.email !== config.adminEmail) {
+    const token = getCookie(req, appConfig.sessionCookie);
+    const payload = await verifyToken(token, appConfig.sessionSecret);
+    if (!payload || payload.email !== appConfig.adminEmail) {
       return json({ autenticado: false, configurado: true });
     }
     return json({ autenticado: true, configurado: true, email: payload.email });

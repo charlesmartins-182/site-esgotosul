@@ -1,4 +1,4 @@
-import { config } from '../../painel/lib/config.js';
+import { config as appConfig } from '../../painel/lib/config.js';
 import { getFile, getJsonFile, commitFiles } from '../../painel/lib/github.js';
 import { requireAuth, json, readBody, errorResponse, methodNotAllowed } from '../../painel/lib/http.js';
 import { parseHTML, analyze, summarize, pageUrl } from '../../painel/shared/seo.js';
@@ -29,8 +29,8 @@ export default async function handler(req) {
       const dados = (dadosFile && dadosFile.json && dadosFile.json.paginas) || {};
       const keyword = (dados[arquivo] && dados[arquivo].keyword) || '';
       const fields = extractFields(file.content);
-      const pUrl = pageUrl(arquivo, config.siteUrl);
-      const a = analyze(parseHTML(file.content), { keyword, siteUrl: config.siteUrl, url: pUrl });
+      const pUrl = pageUrl(arquivo, appConfig.siteUrl);
+      const a = analyze(parseHTML(file.content), { keyword, siteUrl: appConfig.siteUrl, url: pUrl });
       const sum = summarize(a.checks);
       return json({
         arquivo,
@@ -131,8 +131,8 @@ export default async function handler(req) {
       if (kwChanged) {
         if (newKw) dadosJson.paginas[arquivo] = { keyword: newKw };
         else delete dadosJson.paginas[arquivo];
-        filesToCommit.push({ path: config.dadosPath, content: JSON.stringify(dadosJson, null, 2) + '\n' });
-        expected[config.dadosPath] = currentDadosSha;
+        filesToCommit.push({ path: appConfig.dadosPath, content: JSON.stringify(dadosJson, null, 2) + '\n' });
+        expected[appConfig.dadosPath] = currentDadosSha;
       }
 
       const commitMsg = `SEO(${arquivo}): ${resumo.join(', ')}`;
