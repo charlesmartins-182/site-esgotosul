@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel SEO — Esgotosul</title>
+  <link rel="stylesheet" href="/painel/styles.css">
+</head>
+<body>
+  <!-- Tela de Login -->
+  <div id="login-screen" class="login-wrap" hidden>
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>Painel SEO</h1>
+          <p>esgotosul.com.br</p>
+        </div>
+      </div>
+      <form id="login-form">
+        <label>
+          <span>E-mail autorizado</span>
+          <input type="email" id="login-email" required autocomplete="email" placeholder="seu@email.com">
+        </label>
+        <label>
+          <span>Senha</span>
+          <input type="password" id="login-senha" required autocomplete="current-password" placeholder="••••••••">
+        </label>
+        <p id="login-erro" class="msg-erro" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full" id="login-btn">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Aplicação Principal -->
+  <div id="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="brand-btn" id="nav-home">
+          <span class="brand-dot"></span>
+          <span>SEO Esgotosul</span>
+        </button>
+        <nav class="nav-tabs" aria-label="Navegação principal">
+          <button type="button" class="nav-tab active" data-route="paginas">Páginas</button>
+          <button type="button" class="nav-tab" data-route="links">Links (Header/Footer)</button>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <a href="https://esgotosul.com.br" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Ver site ↗</a>
+        <span id="user-email" class="user-pill"></span>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Sair</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- TELA 1: PÁGINAS -->
+      <section id="view-paginas" hidden>
+        <div class="page-head">
+          <div>
+            <h2>Páginas do site</h2>
+            <p class="muted">Clique em uma página para editar título, descrição, canonical, indexação e analisar o SEO.</p>
+          </div>
+          <button type="button" id="refresh-paginas" class="btn btn-outline">Atualizar lista</button>
+        </div>
+
+        <div class="stats-grid" id="paginas-stats">
+          <div class="stat-card"><span class="stat-label">Total</span><strong id="st-total">0</strong></div>
+          <div class="stat-card stat-verde"><span class="stat-label">Boas (Verde)</span><strong id="st-verde">0</strong></div>
+          <div class="stat-card stat-amarelo"><span class="stat-label">Atenção (Amarelo)</span><strong id="st-amarelo">0</strong></div>
+          <div class="stat-card stat-vermelho"><span class="stat-label">Críticas (Vermelho)</span><strong id="st-vermelho">0</strong></div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="busca-paginas" class="input-search" placeholder="Buscar por arquivo, título ou palavra-chave...">
+          <select id="filtro-semaforo" class="input-select" aria-label="Filtrar por semáforo">
+            <option value="todos">Todos os status</option>
+            <option value="verde">Verde (Bom)</option>
+            <option value="amarelo">Amarelo (Atenção)</option>
+            <option value="vermelho">Vermelho (Crítico)</option>
+            <option value="noindex">Com noindex</option>
+          </select>
+        </div>
+
+        <div id="paginas-loading" class="loading-box" hidden>Carregando páginas do GitHub...</div>
+        <div id="paginas-erro" class="msg-erro" hidden></div>
+
+        <div class="table-wrap">
+          <table class="pages-table" id="paginas-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Página / Título</th>
+                <th>Palavra-chave</th>
+                <th>Palavras</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="paginas-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TELA 2: EDITOR DA PÁGINA -->
+      <section id="view-editor" hidden>
+        <div class="page-head">
+          <div class="editor-head-left">
+            <button type="button" id="voltar-paginas" class="btn btn-ghost btn-sm">← Voltar</button>
+            <div>
+              <h2 id="ed-arquivo">index.html</h2>
+              <a id="ed-url-link" href="#" target="_blank" rel="noopener" class="muted small-link"></a>
+            </div>
+          </div>
+          <div class="editor-head-actions">
+            <button type="button" id="ed-recarregar" class="btn btn-outline">Recarregar</button>
+            <button type="button" id="ed-salvar" class="btn btn-primary">Salvar alterações</button>
+          </div>
+        </div>
+
+        <div id="ed-loading" class="loading-box" hidden>Carregando página...</div>
+        <div id="ed-erro" class="msg-erro" hidden></div>
+
+        <div class="editor-grid" id="ed-conteudo">
+          <!-- Coluna Esquerda: Formulário -->
+          <div class="card">
+            <h3>Metadados SEO</h3>
+            <p class="muted small">Ao salvar, apenas as tags alteradas são modificadas no HTML; <code>og:title</code>, <code>og:description</code> e <code>twitter:*</code> são sincronizados automaticamente.</p>
+
+            <label class="field">
+              <span>Palavra-chave foco</span>
+              <input type="text" id="f-keyword" placeholder="Ex.: desentupidora em canoas">
+            </label>
+
+            <label class="field">
+              <div class="field-top">
+                <span>Título SEO (<code>&lt;title&gt;</code>)</span>
+                <span id="c-title" class="counter">0 / 60</span>
+              </div>
+              <input type="text" id="f-title" maxlength="160">
+              <div class="meter"><div id="m-title" class="meter-fill"></div></div>
+            </label>
+
+            <label class="field">
+              <div class="field-top">
+                <span>Meta description</span>
+                <span id="c-desc" class="counter">0 / 160</span>
+              </div>
+              <textarea id="f-desc" rows="3" maxlength="320"></textarea>
+              <div class="meter"><div id="m-desc" class="meter-fill"></div></div>
+            </label>
+
+            <label class="field">
+              <span>URL Canonical</span>
+              <input type="url" id="f-canonical" placeholder="https://esgotosul.com.br/...">
+            </label>
+
+            <div class="field-switch">
+              <div>
+                <strong>Indexação nos buscadores</strong>
+                <p class="muted small">Controla a tag <code>meta name="robots"</code> (index / noindex).</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="f-index" checked>
+                <span class="slider"></span>
+                <span id="f-index-label" class="switch-text">index</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Prévia Google + Análise -->
+          <div class="editor-right">
+            <div class="card">
+              <div class="card-head-row">
+                <h3>Prévia no Google</h3>
+                <div class="seg-control">
+                  <button type="button" class="seg-btn active" data-serp="mobile">Celular</button>
+                  <button type="button" class="seg-btn" data-serp="desktop">Desktop</button>
+                </div>
+              </div>
+              <div id="serp-box" class="serp-box serp-mobile">
+                <div class="serp-site">
+                  <span class="serp-favicon">E</span>
+                  <div>
+                    <div class="serp-site-name">Esgotosul</div>
+                    <div id="serp-url" class="serp-url">https://esgotosul.com.br</div>
+                  </div>
+                </div>
+                <div id="serp-title" class="serp-title">Título da página</div>
+                <div id="serp-desc" class="serp-desc">Descrição da página aparecerá aqui.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head-row">
+                <h3>Análise SEO ao vivo</h3>
+                <span id="ed-score-badge" class="score-badge">0/100</span>
+              </div>
+              <div id="ed-checks" class="checks-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 3: LINKS -->
+      <section id="view-links" hidden>
+        <div class="page-head">
+          <div>
+            <h2>Links de Header e Footer</h2>
+            <p class="muted">Gerencie os links salvos em <code>painel/links.json</code> ou importe/exporte via CSV.</p>
+          </div>
+          <div class="editor-head-actions">
+            <label class="btn btn-outline file-btn">
+              Importar CSV
+              <input type="file" id="csv-import" accept=".csv,text/csv" hidden>
+            </label>
+            <button type="button" id="csv-export" class="btn btn-outline">Exportar CSV</button>
+            <button type="button" id="links-salvar" class="btn btn-primary">Salvar links</button>
+          </div>
+        </div>
+
+        <div id="links-loading" class="loading-box" hidden>Carregando links...</div>
+        <div id="links-erro" class="msg-erro" hidden></div>
+
+        <div class="tabs-bar" id="links-tabs"></div>
+
+        <div class="card">
+          <div class="card-head-row">
+            <h3 id="links-grupo-titulo">Header — Menu</h3>
+            <button type="button" id="links-add" class="btn btn-outline btn-sm">+ Adicionar link</button>
+          </div>
+          <div class="table-wrap">
+            <table class="links-table">
+              <thead>
+                <tr>
+                  <th>Ordem</th>
+                  <th>Texto</th>
+                  <th>URL</th>
+                  <th>Ativo</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="links-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de Confirmação / Prévia de Publicação -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title">Confirmar publicação</h3>
+        <button type="button" id="modal-close" class="btn btn-ghost btn-sm" aria-label="Fechar">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" id="modal-cancel" class="btn btn-outline">Cancelar</button>
+        <button type="button" id="modal-confirm" class="btn btn-primary">Confirmar e publicar no GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="/painel/app.js"></script>
+</body>
+</html>
