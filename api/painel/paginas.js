@@ -3,7 +3,7 @@ import { fetchAllPages, getJsonFile } from '../../painel/lib/github.js';
 import { requireAuth, json, errorResponse, methodNotAllowed } from '../../painel/lib/http.js';
 import { parseHTML, analyze, summarize, pageUrl } from '../../painel/shared/seo.js';
 
-export const runtime = 'edge';
+export const config = { runtime: 'edge' };
 
 export default async function handler(req) {
   if (req.method !== 'GET') return methodNotAllowed();

@@ -4,7 +4,7 @@ import { requireAuth, json, readBody, errorResponse, methodNotAllowed } from '..
 import { parseHTML, analyze, summarize, pageUrl } from '../../painel/shared/seo.js';
 import { applyEdits, extractFields, diffLines } from '../../painel/shared/html-edit.js';
 
-export const runtime = 'edge';
+export const config = { runtime: 'edge' };
 
 function validPagePath(p) {
   return typeof p === 'string' && /^[^/\\]+\.html$/i.test(p) && !p.includes('..');

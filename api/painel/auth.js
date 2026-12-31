@@ -5,7 +5,7 @@ import {
 } from '../../painel/lib/session.js';
 import { json, readBody, methodNotAllowed } from '../../painel/lib/http.js';
 
-export const runtime = 'edge';
+export const config = { runtime: 'edge' };
 
 function clientKey(req) {
   const fwd = req.headers.get('x-forwarded-for') || '';

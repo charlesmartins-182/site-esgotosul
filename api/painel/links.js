@@ -3,7 +3,7 @@ import { getJsonFile, commitFiles } from '../../painel/lib/github.js';
 import { requireAuth, json, readBody, errorResponse, methodNotAllowed } from '../../painel/lib/http.js';
 import { normalizeLinks, validateLinks, linksSummary } from '../../painel/shared/links.js';
 
-export const runtime = 'edge';
+export const config = { runtime: 'edge' };
 
 export default async function handler(req) {
   const auth = await requireAuth(req);
