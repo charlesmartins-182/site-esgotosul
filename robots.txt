@@ -1,5 +1,36 @@
-# Todos os robôs podem rastrear o site inteiro
-User-agent: *
-Disallow:
 
+# ==========================================
+# ROBOTS.TXT - ESGOTOSUL
+# https://esgotosul.com.br
+# ==========================================
+
+User-agent: *
+
+# Permitir indexação geral
+Allow: /
+
+# Bloquear arquivos e áreas técnicas
+Disallow: /cgi-bin/
+Disallow: /tmp/
+Disallow: /cache/
+Disallow: /logs/
+Disallow: /private/
+Disallow: /admin/
+Disallow: /includes/
+
+# Bloquear parâmetros de busca interna
+Disallow: /*?s=
+Disallow: /*?search=
+Disallow: /*?replytocom=
+
+# Permitir recursos importantes
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.webp$
+Allow: /*.avif$
+Allow: /*.jpg$
+Allow: /*.png$
+Allow: /*.svg$
+
+# Sitemap XML
 Sitemap: https://esgotosul.com.br/sitemap.xml

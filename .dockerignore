@@ -1,0 +1,10 @@
+.git
+.env
+.dockerignore
+Dockerfile
+*.txt
+!robots.txt
+!llms.txt
+*.zip
+htaccess
+comit
