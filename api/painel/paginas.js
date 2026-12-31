@@ -1,4 +1,4 @@
-import { config } from '../../painel/lib/config.js';
+import { config as appConfig } from '../../painel/lib/config.js';
 import { fetchAllPages, getJsonFile } from '../../painel/lib/github.js';
 import { requireAuth, json, errorResponse, methodNotAllowed } from '../../painel/lib/http.js';
 import { parseHTML, analyze, summarize, pageUrl } from '../../painel/shared/seo.js';
@@ -13,14 +13,14 @@ export default async function handler(req) {
   try {
     const [pages, dadosFile] = await Promise.all([
       fetchAllPages(),
-      getJsonFile(config.dadosPath),
+      getJsonFile(appConfig.dadosPath),
     ]);
     const dados = (dadosFile && dadosFile.json && dadosFile.json.paginas) || {};
     const paginas = pages.map((p) => {
       if (p.error) {
         return {
           arquivo: p.path,
-          url: pageUrl(p.path, config.siteUrl),
+          url: pageUrl(p.path, appConfig.siteUrl),
           titulo: p.path,
           score: 0,
           level: 'vermelho',
@@ -29,12 +29,12 @@ export default async function handler(req) {
       }
       const doc = parseHTML(p.content);
       const kw = (dados[p.path] && dados[p.path].keyword) || '';
-      const a = analyze(doc, { keyword: kw, siteUrl: config.siteUrl, url: pageUrl(p.path, config.siteUrl) });
+      const a = analyze(doc, { keyword: kw, siteUrl: appConfig.siteUrl, url: pageUrl(p.path, appConfig.siteUrl) });
       const sum = summarize(a.checks);
       return {
         arquivo: p.path,
         sha: p.sha,
-        url: pageUrl(p.path, config.siteUrl),
+        url: pageUrl(p.path, appConfig.siteUrl),
         titulo: a.title || p.path,
         description: a.description,
         index: a.index,
@@ -47,7 +47,7 @@ export default async function handler(req) {
       };
     });
     return json({
-      siteUrl: config.siteUrl,
+      siteUrl: appConfig.siteUrl,
       total: paginas.length,
       paginas,
     });

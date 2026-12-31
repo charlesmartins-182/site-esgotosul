@@ -1,4 +1,4 @@
-import { config } from '../../painel/lib/config.js';
+import { config as appConfig } from '../../painel/lib/config.js';
 import { getJsonFile, commitFiles } from '../../painel/lib/github.js';
 import { requireAuth, json, readBody, errorResponse, methodNotAllowed } from '../../painel/lib/http.js';
 import { normalizeLinks, validateLinks, linksSummary } from '../../painel/shared/links.js';
@@ -11,7 +11,7 @@ export default async function handler(req) {
 
   if (req.method === 'GET') {
     try {
-      const file = await getJsonFile(config.linksPath);
+      const file = await getJsonFile(appConfig.linksPath);
       const data = normalizeLinks(file ? file.json : {});
       return json({
         sha: file ? file.sha : null,
@@ -35,7 +35,7 @@ export default async function handler(req) {
     }
 
     try {
-      const currentFile = await getJsonFile(config.linksPath);
+      const currentFile = await getJsonFile(appConfig.linksPath);
       const currentSha = currentFile ? currentFile.sha : null;
       if (sha !== currentSha) {
         return json({
@@ -56,16 +56,16 @@ export default async function handler(req) {
         const depois = linksSummary(normalized.grupos);
         return json({
           previa: true,
-          arquivo: config.linksPath,
+          arquivo: appConfig.linksPath,
           antes,
           depois,
         });
       }
 
       const commit = await commitFiles(
-        [{ path: config.linksPath, content: nextText }],
+        [{ path: appConfig.linksPath, content: nextText }],
         `SEO(links): atualizar links de header e footer`,
-        { [config.linksPath]: currentSha },
+        { [appConfig.linksPath]: currentSha },
       );
 
       return json({ salvo: true, commit });
